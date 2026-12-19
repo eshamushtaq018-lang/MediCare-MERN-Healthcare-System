@@ -1,65 +1,257 @@
-# MediCare — MERN Stack Healthcare Appointment System
+# MediCare – Healthcare Management System
 
-A student-friendly MERN project with a React/Vite frontend, Express API, MongoDB database, doctor login, doctor directory, service directory, doctor appointment requests, service bookings, appointment lookup by mobile number, and a doctor dashboard.
+A full-stack healthcare appointment management platform built with the MERN stack. MediCare connects patients and healthcare professionals through doctor discovery, appointment booking, healthcare services, and doctor-side appointment management.
 
-## Requirements
-- Node.js 18.18+ (Node 20 LTS recommended)
-- MongoDB Community Server running locally OR a MongoDB Atlas connection string
-- Internet access for the first `npm install`
 
-## 1. Configure MongoDB and backend
-1. Install/start MongoDB locally, or create a free MongoDB Atlas cluster.
-2. Open the `backend` folder.
-3. Copy `.env.example` to `.env`.
-4. In `.env`, set `MONGO_URI` to your MongoDB connection string. For local MongoDB use `mongodb://127.0.0.1:27017/medicare`.
-5. Set `JWT_SECRET` to a long private string. Do not share your `.env` file.
-6. Open PowerShell in the `backend` folder and run:
 
-   ```powershell
-   npm install
-   npm run seed
-   npm run dev
-   ```
 
-The API should report MongoDB connected and run at `http://localhost:4000`.
 
-## 2. Configure and run frontend
-1. Open a second PowerShell window in the `frontend` folder.
-2. Run:
+\
 
-   ```powershell
-   npm install
-   npm run dev
-   ```
-3. Open `http://localhost:5173` in your browser.
 
-The frontend uses `http://localhost:4000/api` by default. If your backend uses another URL, copy `frontend/.env.example` to `frontend/.env` and change `VITE_API_URL`.
+## Overview
 
-## Demo doctor account
-- Email: `dr1@gmail.com`
-- Password: `123456`
+MediCare is a MERN-based healthcare management application designed to simplify the process of finding doctors, requesting appointments, and managing healthcare services.
 
-The demo doctor account is created by `npm run seed`. Seed only inserts sample doctors/services when those collections are empty. Change demo credentials before any real deployment.
+The application provides separate functionality for patients and doctors, with a React frontend, Express.js REST API, and MongoDB database.
 
-## Main routes
-- `/` — home
-- `/doctors` — doctor directory
-- `/services` — healthcare services
-- `/appointments` — look up appointments using the booking mobile number
-- `/doctor-login` — doctor login
-- `/doctor-dashboard` — authenticated doctor appointment management
+## Key Features
 
-## API overview
-- `GET /api/health`
-- `GET /api/doctors`, `GET /api/doctors/:id`, `POST /api/doctors`, `PUT /api/doctors/:id`
-- `POST /api/auth/doctor-login`, `GET /api/doctor/me`
-- `GET /api/services`, `GET /api/services/:id`, `POST/PUT/DELETE /api/services`
-- `POST /api/appointments`, `GET /api/appointments`, `GET /api/appointments/mine/:mobile`, `PATCH /api/appointments/:id/status`
-- `POST /api/service-appointments`, `GET /api/service-appointments/mine/:mobile`
+### Patient Features
 
-## Notes
-- This is a learning/demo application, not a production-ready medical records system.
-- No real online payment gateway is connected. Choosing Online is only stored as a payment preference.
-- Appointment requests are stored in MongoDB with Pending status. The doctor can update appointment status from the doctor dashboard.
-- Patient appointment lookup uses mobile number only for demo convenience. A production app needs stronger identity verification, privacy controls, validation, rate limiting, HTTPS, audit logs, and secure patient access.
-- Existing source archive contained incomplete frontend files. This replacement version reuses the original MediCare asset folder but implements a clean, connected application. It does not promise pixel-perfect restoration of every original page.
+- Browse available doctors and their specializations.
+- View healthcare services.
+- Request doctor appointments.
+- Book healthcare services.
+- Look up appointments using a registered mobile number.
+- View appointment status.
+
+### Doctor Features
+
+- Secure doctor login.
+- Doctor dashboard.
+- View appointment requests.
+- Manage appointment statuses.
+
+### Backend Features
+
+- RESTful API architecture.
+- MongoDB database integration.
+- JWT-based authentication.
+- Doctor and service management.
+- Appointment and service booking APIs.
+
+## Technology Stack
+
+| Technology | Purpose              |
+| ---------- | -------------------- |
+| React.js   | Frontend development |
+| Vite       | Frontend build tool  |
+| Node.js    | JavaScript runtime   |
+| Express.js | Backend framework    |
+| MongoDB    | Database             |
+| Mongoose   | Database modeling    |
+| JWT        | Authentication       |
+
+## Project Structure
+
+```text
+MediCare-MERN-Healthcare-System/
+│
+├── backend/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── .env.example
+│   ├── package.json
+│   ├── seed.js
+│   └── server.js
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── style.css
+│   ├── .env.example
+│   ├── package.json
+│   └── vite.config.js
+│
+├── .gitignore
+├── package.json
+└── README.md
+```
+
+## Getting Started
+
+Follow these instructions to run the project locally.
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js (18.18 or later)
+- npm
+- MongoDB Community Server or MongoDB Atlas
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/eshamushtaq018-lang/MediCare-MERN-Healthcare-System.git
+```
+
+### 2. Backend Setup
+
+```bash
+cd MediCare-MERN-Healthcare-System/backend
+```
+
+Create your environment file:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Configure the `.env` file:
+
+```env
+PORT=4000
+MONGO_URI=mongodb://127.0.0.1:27017/medicare
+JWT_SECRET=your_private_random_secret
+CLIENT_URL=http://localhost:5173
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Seed the sample data:
+
+```bash
+npm run seed
+```
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+Backend API:
+
+`http://localhost:4000`
+
+### 3. Frontend Setup
+
+Open a second terminal:
+
+```bash
+cd MediCare-MERN-Healthcare-System/frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+If required, create the frontend environment file:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Configure the API URL if necessary:
+
+```env
+VITE_API_URL=http://localhost:4000/api
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+Open the application:
+
+`http://localhost:5173`
+
+## Demo Doctor Account
+
+A sample doctor account is created through the database seed script.
+
+| Field    | Demo Credentials                       |
+| -------- | -------------------------------------- |
+| Email    | [dr1@gmail.com](mailto\:dr1@gmail.com) |
+| Password | 123456                                 |
+
+**Note:** These are demonstration credentials only. Change them before any public deployment.
+
+## Main Application Routes
+
+| Route               | Description                   |
+| ------------------- | ----------------------------- |
+| `/`                 | Home page                     |
+| `/doctors`          | Doctor directory              |
+| `/services`         | Healthcare services           |
+| `/appointments`     | Appointment lookup            |
+| `/doctor-login`     | Doctor authentication         |
+| `/doctor-dashboard` | Doctor appointment management |
+
+## API Overview
+
+| Method | Endpoint                       | Purpose                   |
+| ------ | ------------------------------ | ------------------------- |
+| GET    | `/api/health`                  | API health check          |
+| GET    | `/api/doctors`                 | Get doctors               |
+| GET    | `/api/doctors/:id`             | Get doctor details        |
+| POST   | `/api/doctors`                 | Create doctor             |
+| PUT    | `/api/doctors/:id`             | Update doctor             |
+| POST   | `/api/auth/doctor-login`       | Doctor login              |
+| GET    | `/api/doctor/me`               | Get authenticated doctor  |
+| GET    | `/api/services`                | Get services              |
+| POST   | `/api/services`                | Create service            |
+| PUT    | `/api/services/:id`            | Update service            |
+| DELETE | `/api/services/:id`            | Delete service            |
+| POST   | `/api/appointments`            | Request appointment       |
+| GET    | `/api/appointments`            | Get appointments          |
+| PATCH  | `/api/appointments/:id/status` | Update appointment status |
+| POST   | `/api/service-appointments`    | Book healthcare service   |
+
+##
+
+## Important Notes
+
+- This is an educational/demo application, not a production-ready medical records system.
+- No real online payment gateway is integrated.
+- Appointment requests are stored with Pending status.
+- Appointment lookup currently uses a mobile number for demonstration purposes.
+- Production deployment requires stronger identity verification, privacy controls, input validation, rate limiting, HTTPS, and secure patient access.
+- Never upload actual `.env` files, database credentials, or private secrets to GitHub.
+
+## Future Improvements
+
+- Online payment gateway integration.
+- Email and SMS appointment notifications.
+- Enhanced patient authentication.
+- Improved role-based access control.
+- Deployment and live hosting.
+
+## Author
+
+**Esha Mushtaq**
+
+BS Digital Forensics & Cyber Security
+
+GitHub: [@eshamushtaq018-lang](https://github.com/eshamushtaq018-lang)
+
+---
+
+If you find this project useful, consider giving the repository a ⭐.
+
+**Repository:** [MediCare – MERN Healthcare Management System](https://github.com/eshamushtaq018-lang/MediCare-MERN-Healthcare-System)
