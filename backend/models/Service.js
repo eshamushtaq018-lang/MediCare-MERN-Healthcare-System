@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const serviceSchema = new mongoose.Schema({name:{type:String,required:true,trim:true},about:{type:String,default:''},shortDescription:{type:String,default:''},price:{type:Number,default:0,min:0},available:{type:Boolean,default:true},imageUrl:{type:String,default:''},dates:{type:[String],default:[]},slots:{type:Map,of:[String],default:{}},instructions:{type:[String],default:[]},totalAppointments:{type:Number,default:0},completed:{type:Number,default:0},canceled:{type:Number,default:0}},{timestamps:true});
+export default mongoose.model('Service',serviceSchema);

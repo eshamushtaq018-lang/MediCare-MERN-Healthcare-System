@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const schema=new mongoose.Schema({patientName:{type:String,required:true},mobile:{type:String,required:true},age:Number,gender:String,serviceId:{type:mongoose.Schema.Types.ObjectId,ref:'Service',required:true},serviceName:{type:String,required:true},fees:{type:Number,default:0},date:{type:String,required:true},time:{type:String,required:true},status:{type:String,enum:['Pending','Confirmed','Completed','Canceled','Rescheduled'],default:'Pending'},payment:{method:{type:String,default:'Cash'},status:{type:String,default:'Pending'},amount:{type:Number,default:0}}},{timestamps:true});
+export default mongoose.model('ServiceAppointment',schema);

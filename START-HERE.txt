@@ -1,0 +1,27 @@
+MEDICARE MERN PROJECT — QUICK START (WINDOWS)
+
+1) Install Node.js (Node 20 or 22 LTS recommended) and MongoDB Community Server, OR create MongoDB Atlas.
+2) Start MongoDB if using the local database.
+3) Open this folder in File Explorer.
+4) Open backend folder. Copy .env.example and rename the copy to .env.
+   Open backend/.env and leave MONGO_URI as mongodb://127.0.0.1:27017/medicare for local MongoDB.
+   Change JWT_SECRET to a long random value.
+5) Open PowerShell in backend folder and run these one at a time:
+   npm install
+   npm run seed
+   npm run dev
+   Keep this terminal open.
+6) Open a SECOND PowerShell window in frontend folder and run:
+   npm install
+   npm run dev
+7) Open http://localhost:5173
+
+DOCTOR DEMO LOGIN:
+Email: dr1@gmail.com
+Password: 123456
+
+To log in as a doctor, use Doctor Login in the top navigation.
+To book appointments, open Our Doctors, select a doctor, and submit the form.
+To see bookings as patient, open My Appointments and search using the same mobile number.
+
+IMPORTANT: MongoDB must be running before starting the backend. Never upload/share your backend/.env file.
