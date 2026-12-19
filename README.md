@@ -242,13 +242,15 @@ A sample doctor account is created through the database seed script.
 - Improved role-based access control.
 - Deployment and live hosting.
 
-## Author
+## Authors
 
-**Esha Mushtaq**
-
-BS Digital Forensics & Cyber Security
-
+**Esha Mushtaq**  
+BS Digital Forensics & Cyber Security  
 GitHub: [@eshamushtaq018-lang](https://github.com/eshamushtaq018-lang)
+
+**Rimsha**  
+BS Digital Forensics & Cyber Security  
+GitHub: [@rimsha-a-yar](https://github.com/rimsha-a-yar)
 
 ---
 
